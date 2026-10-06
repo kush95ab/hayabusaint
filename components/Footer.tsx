@@ -68,7 +68,7 @@ export default function Footer() {
               </p>
             <div className="mt-8 flex gap-4">
                 <motion.a
-                  href="https://www.facebook.com/profile.php?id=61566932854765"
+                  href="https://www.facebook.com/hayabusainternational"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.12 }}

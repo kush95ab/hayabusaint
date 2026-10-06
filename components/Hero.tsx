@@ -11,8 +11,6 @@ const backgroundImages = [
 
 export default function Hero() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [nextImageIndex, setNextImageIndex] = useState(1);
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -20,24 +18,14 @@ export default function Hero() {
   }, []);
 
   const handleDotClick = (index: number) => {
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentImageIndex(index);
-      setNextImageIndex((index + 1) % backgroundImages.length);
-      setIsTransitioning(false);
-    }, 500);
+    setCurrentImageIndex(index);
   };
 
   useEffect(() => {
     if (!mounted) return;
     
     const interval = setInterval(() => {
-      setIsTransitioning(true);
-      setTimeout(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length);
-        setNextImageIndex((prev) => (prev + 1) % backgroundImages.length);
-        setIsTransitioning(false);
-      }, 500);
+      setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length);
     }, 5000);
 
     return () => clearInterval(interval);
@@ -50,23 +38,12 @@ export default function Hero() {
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
             key={`current-${currentImageIndex}`}
-            initial={{ opacity: 0.3, scale: 1 }}
-            animate={{ opacity: isTransitioning ? 0.1 : 0.3, scale: 1.05 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.3, scale: 1.05 }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: `url(${backgroundImages[currentImageIndex]})`,
-              backgroundPosition: "center",
-            }}
-          />
-          <motion.div
-            key={`next-${nextImageIndex}`}
-            initial={{ opacity: 0.1, scale: 1.05 }}
-            animate={{ opacity: isTransitioning ? 0.3 : 0.1, scale: 1.05 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${backgroundImages[nextImageIndex]})`,
               backgroundPosition: "center",
             }}
           />
@@ -77,17 +54,17 @@ export default function Hero() {
 
       {/* Content Container */}
       <div className="relative z-10 w-full min-h-screen flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-40 pb-16 sm:pb-20 lg:pb-24">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="w-full max-w-7xl mx-auto px-3.5 max-[360px]:px-3 sm:px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-20 lg:pb-24">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
           {/* Left Column - Text Content */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-center lg:text-left order-1 lg:order-1"
+            className="text-center max-[725px]:text-center lg:text-left order-1 lg:order-1 max-w-3xl mx-auto lg:max-w-none"
           >
             {/* Top Badges */}
-            <div className="flex flex-wrap gap-2 sm:gap-3 justify-center lg:justify-start mb-4 sm:mb-6 md:mb-8">
+            <div className="flex flex-wrap gap-2 max-[360px]:gap-1.5 sm:gap-3 justify-center max-[725px]:justify-center lg:justify-start mb-5 sm:mb-6 md:mb-8 max-w-[17rem] max-[360px]:max-w-[15.5rem] min-[375px]:max-w-[19rem] min-[425px]:max-w-sm mx-auto lg:max-w-none lg:mx-0">
               <div className="inline-flex items-center gap-2 px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 bg-blue-500/20 backdrop-blur-sm border border-blue-500/30 rounded-full">
                 <span className="relative flex h-1.5 sm:h-2 w-1.5 sm:w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
@@ -110,11 +87,11 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.1 }}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-black leading-tight mb-4 sm:mb-6"
+              className="text-[clamp(1.25rem,6.6vw,2.85rem)] md:text-6xl lg:text-7xl font-black leading-[1.08] mb-5 sm:mb-6 max-w-[14ch] min-[375px]:max-w-[16ch] min-[425px]:max-w-[18ch] min-[520px]:max-w-[20ch] min-[725px]:max-w-[22ch] mx-auto lg:max-w-none lg:mx-0"
             >
-              <span className="block text-white">HAYABUSA INTERNATIONAL INSTITIUTE</span>
+              <span className="block text-white text-[clamp(1.2rem,6.1vw,2.55rem)]">HAYABUSA INTERNATIONAL INSTITIUTE</span>
               <span className="relative inline-block">
-                <span className="block text-yellow-400">Your Gateway to Japan</span>
+                <span className="block text-yellow-400 text-[clamp(1rem,4.8vw,2rem)]">Your Gateway to Japan</span>
                 <div className="absolute -bottom-1 sm:-bottom-2 left-0 right-0 h-0.5 sm:h-1 bg-yellow-400" />
               </span>
             </motion.h1>
@@ -124,7 +101,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2 }}
-              className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 mb-6 sm:mb-8 md:mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+              className="text-[13px] max-[360px]:text-[12px] min-[375px]:text-sm min-[425px]:text-[15px] sm:text-base md:text-lg lg:text-xl text-gray-300 mb-6 sm:mb-8 md:mb-10 max-w-[30ch] max-[360px]:max-w-[28ch] min-[375px]:max-w-[33ch] min-[425px]:max-w-[40ch] sm:max-w-2xl mx-auto lg:mx-0 leading-relaxed text-center max-[725px]:text-center"
             >
               Sri Lanka's <span className="text-blue-400 font-semibold">most trusted</span> Japanese language institute. Expert coaching for <span className="text-red-400 font-semibold">JLPT, JFT, SSW</span> exams with<span className="text-white font-semibold"> complete job placement support</span>.
             </motion.p>
@@ -134,11 +111,11 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start mb-6 sm:mb-8 md:mb-12"
+              className="flex flex-col max-[725px]:flex-col min-[640px]:max-[725px]:items-center sm:flex-row gap-3 max-[360px]:gap-2.5 sm:gap-4 justify-center max-[725px]:justify-center lg:justify-start mb-6 sm:mb-8 md:mb-12 w-full max-w-[18rem] max-[360px]:max-w-[16rem] min-[375px]:max-w-[20rem] min-[425px]:max-w-sm mx-auto lg:max-w-none lg:mx-0"
             >
               <a
                 href="/register"
-                className="group relative inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-bold rounded-xl sm:rounded-2xl shadow-2xl hover:shadow-red-500/50 hover:scale-105 transition-all duration-300 text-xs sm:text-sm md:text-base"
+                className="group relative inline-flex w-full max-[725px]:w-full sm:w-auto items-center justify-center gap-2 sm:gap-3 px-4 max-[360px]:px-3.5 min-[425px]:px-5 sm:px-6 md:px-8 py-2.5 max-[360px]:py-2 min-[425px]:py-3 sm:py-3 md:py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-bold rounded-xl sm:rounded-2xl shadow-2xl hover:shadow-red-500/50 hover:scale-105 transition-all duration-300 text-[13px] max-[360px]:text-[12px] min-[425px]:text-sm sm:text-sm md:text-base"
               >
                 <span className="relative z-10">Start Your Journey</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="relative z-10 group-hover:translate-x-2 transition-transform">
@@ -149,7 +126,7 @@ export default function Hero() {
 
               <a
                 href="/#contact"
-                className="inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 bg-white/10 backdrop-blur-sm text-white font-bold rounded-xl sm:rounded-2xl border-2 border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 text-xs sm:text-sm md:text-base"
+                className="inline-flex w-full max-[725px]:w-full sm:w-auto items-center justify-center gap-2 sm:gap-3 px-4 max-[360px]:px-3.5 min-[425px]:px-5 sm:px-6 md:px-8 py-2.5 max-[360px]:py-2 min-[425px]:py-3 sm:py-3 md:py-4 bg-white/10 backdrop-blur-sm text-white font-bold rounded-xl sm:rounded-2xl border-2 border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 text-[13px] max-[360px]:text-[12px] min-[425px]:text-sm sm:text-sm md:text-base"
               >
                 Talk to Advisor
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -164,7 +141,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="flex flex-wrap gap-3 sm:gap-4 md:gap-6 lg:gap-8 justify-center lg:justify-start"
+              className="grid grid-cols-2 gap-3 max-[360px]:gap-2.5 min-[375px]:gap-3.5 min-[425px]:gap-4 sm:flex sm:flex-wrap sm:gap-4 md:gap-6 lg:gap-8 justify-center lg:justify-start max-w-[280px] max-[360px]:max-w-[250px] min-[375px]:max-w-[320px] min-[425px]:max-w-[380px] sm:max-w-none mx-auto lg:mx-0"
             >
               <div className="text-center group">
                 <div className="relative inline-block mb-1">
@@ -176,7 +153,7 @@ export default function Hero() {
 
               <div className="text-center group">
                 <div className="relative inline-block mb-1">
-                  <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">500+</p>
+                  <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">250+</p>
                   <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-white/50 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                 </div>
                 <p className="text-[10px] sm:text-xs md:text-sm text-gray-400 font-medium">Students</p>
@@ -192,10 +169,10 @@ export default function Hero() {
 
               <div className="text-center group">
                 <div className="relative inline-block mb-1">
-                  <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">200+</p>
+                  <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">75+</p>
                   <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-white/50 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                 </div>
-                <p className="text-[10px] sm:text-xs md:text-sm text-gray-400 font-medium">Partners</p>
+                <p className="text-[10px] sm:text-xs md:text-sm text-gray-400 font-medium">Japanese Native Partners</p>
               </div>
             </motion.div>
           </motion.div>

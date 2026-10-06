@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-const recipientEmail = "info@hayabusaint.com";
+const recipientEmail = process.env.RECIPIENT_EMAIL || "kushansrimal31@gmail.com";
 
 type RegistrationPayload = {
   fullName: string;
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
   const smtpHost = process.env.SMTP_HOST;
   const smtpPort = Number(process.env.SMTP_PORT || 587);
   const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
+  const smtpPass = process.env.SMTP_PASS?.replace(/^"|"$/g, "").replace(/^'|'$/g, "");
   const smtpFrom = process.env.SMTP_FROM || smtpUser;
 
   if (!smtpHost || !smtpPort || !smtpUser || !smtpPass || !smtpFrom) {
@@ -113,14 +113,21 @@ export async function POST(request: Request) {
     },
   });
 
-  await transporter.sendMail({
-    from: smtpFrom,
-    to: recipientEmail,
-    replyTo: body.email,
-    subject: `New registration: ${body.fullName}`,
-    text: buildTextEmail(body),
-    html: buildHtmlEmail(body),
-  });
-
-  return NextResponse.json({ message: "Registration email sent successfully." });
+  try {
+    await transporter.sendMail({
+      from: smtpFrom,
+      to: recipientEmail,
+      replyTo: body.email,
+      subject: `New registration: ${body.fullName}`,
+      text: buildTextEmail(body),
+      html: buildHtmlEmail(body),
+    });
+    return NextResponse.json({ message: "Registration email sent successfully." });
+  } catch (error) {
+    console.error("Email send error:", error);
+    return NextResponse.json(
+      { message: "Failed to send registration email. Please try again later." },
+      { status: 500 }
+    );
+  }
 }

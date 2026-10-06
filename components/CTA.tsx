@@ -57,23 +57,22 @@ export default function CTA() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className="group relative w-full sm:w-[300px] lg:w-[210px] text-center rounded-2xl border border-[#dbe3ff] bg-white/90 backdrop-blur-sm p-5 shadow-[0_8px_24px_rgba(13,29,80,0.08)] hover:shadow-[0_16px_38px_rgba(13,29,80,0.14)] transition-all duration-300"
+                className="group relative w-full sm:w-[300px] lg:w-[210px] text-center rounded-2xl border border-[#dbe3ff] bg-white/90 backdrop-blur-sm p-5 shadow-[0_8px_24px_rgba(13,29,80,0.08)] hover:bg-[#0d1d50] hover:border-[#0d1d50] hover:shadow-[0_18px_44px_rgba(13,29,80,0.28)] transition-all duration-300"
               >
                 {/* Step Number */}
                 <div className="mb-4 flex items-center justify-center">
                   <div
-                    className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center font-extrabold text-lg text-white shadow-lg"
-                    style={{ background: "linear-gradient(145deg, #0d1d50, #1b2e73)" }}
+                    className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center font-extrabold text-lg bg-gradient-to-br from-[#0d1d50] to-[#1b2e73] text-white shadow-lg transition-all duration-300 group-hover:bg-white group-hover:from-white group-hover:to-white"
                   >
-                    {step.num}
+                    <span className="transition-colors duration-300 group-hover:text-[#0d1d50]">{step.num}</span>
                   </div>
                 </div>
 
                 {/* Step Title */}
-                <h3 className="font-bold text-base mb-2 leading-snug text-gray-900">{step.title}</h3>
+                <h3 className="font-bold text-base mb-2 leading-snug text-gray-900 transition-colors duration-300 group-hover:text-white">{step.title}</h3>
 
                 {/* Step Description */}
-                <p className="text-gray-600 text-sm leading-relaxed">{step.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed transition-colors duration-300 group-hover:text-blue-100">{step.desc}</p>
               </motion.div>
 
               {idx < steps.length - 1 && (
