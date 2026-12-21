@@ -157,7 +157,7 @@ export default function Courses() {
                 variants={itemVariants}
                 whileHover={{ y: -10, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 250 }}
-                className="group relative rounded-3xl overflow-hidden cursor-default shadow-xl transition-all duration-500"
+                className="group relative rounded-3xl overflow-hidden cursor-default shadow-xl transition-all duration-500 isolate"
                 style={{
                   background: "#ffffff",
                   border: "1.5px solid #f0f0f0",

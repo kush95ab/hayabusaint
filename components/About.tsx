@@ -173,7 +173,7 @@ export default function About() {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -6 }}
-                className="relative rounded-3xl p-8 shadow-lg border border-gray-100 overflow-hidden bg-white group cursor-default"
+                className="relative rounded-3xl p-8 shadow-lg border border-gray-100 overflow-hidden bg-white group cursor-default isolate"
               >
                 {/* Corner accent */}
                 <div
@@ -252,7 +252,7 @@ export default function About() {
                 variants={itemVariants}
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                className="group relative bg-white rounded-3xl p-7 shadow-md border border-gray-100 hover:shadow-xl hover:border-transparent transition-all duration-300 overflow-hidden text-center"
+                className="group relative bg-white rounded-3xl p-7 shadow-md border border-gray-100 hover:shadow-xl hover:border-transparent transition-all duration-300 overflow-hidden text-center isolate"
               >
                 {/* Hover bg fill */}
                 <div

@@ -77,7 +77,7 @@ export default function SuccessStories() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               whileHover={{ y: -8, scale: 1.01 }}
-              className="group relative overflow-hidden rounded-3xl border border-white/12 bg-white/10 p-7 md:p-8 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+              className="group relative overflow-hidden rounded-3xl border border-white/12 isolate bg-white/10 p-7 md:p-8 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
             >
               <div
                 className="absolute inset-x-0 top-0 h-1.5"

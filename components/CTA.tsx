@@ -57,7 +57,7 @@ export default function CTA() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className="group relative w-full sm:w-[300px] lg:w-[210px] text-center rounded-2xl border border-[#dbe3ff] bg-white/90 backdrop-blur-sm p-5 shadow-[0_8px_24px_rgba(13,29,80,0.08)] hover:bg-[#0d1d50] hover:border-[#0d1d50] hover:shadow-[0_18px_44px_rgba(13,29,80,0.28)] transition-all duration-300"
+                className="group relative w-full sm:w-[300px] lg:w-[210px] text-center rounded-2xl isolate border border-[#dbe3ff] bg-white/90 backdrop-blur-sm p-5 shadow-[0_8px_24px_rgba(13,29,80,0.08)] hover:bg-[#0d1d50] hover:border-[#0d1d50] hover:shadow-[0_18px_44px_rgba(13,29,80,0.28)] transition-all duration-300"
               >
                 {/* Step Number */}
                 <div className="mb-4 flex items-center justify-center">
