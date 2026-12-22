@@ -124,8 +124,8 @@ export default function TeamPage() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16 px-4"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Team</h1>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Our Team</h1>
+          <p className="text-gray-700 text-lg max-w-2xl mx-auto">
             Meet the professionals guiding your Japanese learning, career growth, and transition journey with structured expertise.
           </p>
         </motion.div>

@@ -73,7 +73,7 @@ export default function RegisterPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Start Your Journey</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Start Your Journey</h1>
             <p className="text-gray-600 text-lg">
               Join hundreds of successful students and begin your path to Japan
             </p>
@@ -129,7 +129,7 @@ export default function RegisterPage() {
                     value={formData.fullName}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                     placeholder="John Doe"
                     style={{ '--tw-ring-color': '#0d1d50' } as any}
                   />
@@ -151,7 +151,7 @@ export default function RegisterPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                     placeholder="john@example.com"
                     style={{ '--tw-ring-color': '#0d1d50' } as any}
                   />
@@ -173,7 +173,7 @@ export default function RegisterPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                     placeholder="+1 (555) 123-4567"
                     style={{ '--tw-ring-color': '#0d1d50' } as any}
                   />
@@ -193,7 +193,7 @@ export default function RegisterPage() {
                     name="course"
                     value={formData.course}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900"
                     style={{ '--tw-ring-color': '#0d1d50' } as any}
                   >
                     <option value="jlpt-n5">JLPT N5 (Beginner)</option>
@@ -221,7 +221,7 @@ export default function RegisterPage() {
                     name="experience"
                     value={formData.experience}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900"
                     style={{ '--tw-ring-color': '#0d1d50' } as any}
                   >
                     <option value="beginner">Beginner - No Experience</option>
@@ -246,7 +246,7 @@ export default function RegisterPage() {
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none focus:ring-2 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                     placeholder="Tell us about your goals and why you want to learn Japanese..."
                     style={{ '--tw-ring-color': '#0d1d50' } as any}
                   ></textarea>
@@ -303,8 +303,8 @@ export default function RegisterPage() {
                   />
                 </svg>
               </div>
-              <h3 className="font-bold text-lg mb-2">Quick Response</h3>
-              <p className="text-gray-600 text-sm">
+              <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Quick Response</h3>
+              <p className="text-gray-700 text-sm">
                 We respond within 24 hours with a customized learning plan
               </p>
             </div>
@@ -325,8 +325,8 @@ export default function RegisterPage() {
                   />
                 </svg>
               </div>
-              <h3 className="font-bold text-lg mb-2">Free Consultation</h3>
-              <p className="text-gray-600 text-sm">
+              <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Free Consultation</h3>
+              <p className="text-gray-700 text-sm">
                 Get a free assessment of your learning goals
               </p>
             </div>
@@ -347,8 +347,8 @@ export default function RegisterPage() {
                   />
                 </svg>
               </div>
-              <h3 className="font-bold text-lg mb-2">Start Anytime</h3>
-              <p className="text-gray-600 text-sm">
+              <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Start Anytime</h3>
+              <p className="text-gray-700 text-sm">
                 Flexible schedules to fit your lifestyle
               </p>
             </div>

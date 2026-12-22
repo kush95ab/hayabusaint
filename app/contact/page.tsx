@@ -77,8 +77,8 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
-            <p className="text-gray-600 text-lg">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Get in Touch</h1>
+            <p className="text-gray-700 text-lg">
               Have questions? Our team is here to help you on your journey to Japan
             </p>
           </motion.div>
@@ -115,7 +115,7 @@ export default function ContactPage() {
                       </svg>
                     </motion.div>
                     <h2 className="text-2xl font-bold text-gray-900 mb-2">Message Received!</h2>
-                    <p className="text-gray-600">
+                    <p className="text-gray-700">
                       Thank you for contacting us. We'll get back to you shortly.
                     </p>
                   </div>
@@ -154,7 +154,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                         placeholder="John Doe"
                         style={{ '--tw-ring-color': '#0d1d50' } as any}
                       />
@@ -177,7 +177,7 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                           placeholder="john@example.com"
                           style={{ '--tw-ring-color': '#0d1d50' } as any}
                         />
@@ -198,7 +198,7 @@ export default function ContactPage() {
                           name="phone"
                           value={formData.phone}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                           placeholder="+1 (555) 123-4567"
                           style={{ '--tw-ring-color': '#0d1d50' } as any}
                         />
@@ -220,7 +220,7 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900"
                         style={{ '--tw-ring-color': '#0d1d50' } as any}
                       >
                         <option value="">Select a subject</option>
@@ -249,7 +249,7 @@ export default function ContactPage() {
                         onChange={handleChange}
                         required
                         rows={6}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none focus:ring-2 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                         placeholder="Tell us how we can help..."
                         style={{ '--tw-ring-color': '#0d1d50' } as any}
                       ></textarea>
@@ -316,8 +316,8 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-lg mb-2">Location</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Location</h3>
+                    <p className="text-gray-700">
                       <br />
                       No. 104, Kandy Road, Yakkala,
                       <br />
@@ -346,8 +346,8 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-lg mb-2">Phone</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Phone</h3>
+                    <p className="text-gray-700">
                       <a href="tel:+94332320332" className="transition" style={{ color: "#0d1d50" }}>
                         033 2320332
                       </a>
@@ -379,8 +379,8 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-lg mb-2">Email</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Email</h3>
+                    <p className="text-gray-700">
                       <a
                         href="mailto:info@hayabusaint.com"
                         className="break-all transition"
@@ -389,7 +389,7 @@ export default function ContactPage() {
                         info@hayabusaint.com
                       </a>
                     </p>
-                    <p className="text-gray-600">
+                    <p className="text-gray-700">
                       <a
                         href="mailto:hayabusaofficeworks@gmail.com"
                         className="break-all transition"
@@ -404,7 +404,7 @@ export default function ContactPage() {
 
               {/* Social Media */}
               <div className="bg-white rounded-lg shadow-lg p-8">
-                <h3 className="font-bold text-lg mb-4">Follow Us</h3>
+                <h3 className="font-bold text-lg mb-4 text-[#0d1d50]">Follow Us</h3>
                 <div className="flex gap-4">
                   <a
                     href="https://www.facebook.com/hayabusainternational"
@@ -446,7 +446,7 @@ export default function ContactPage() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="mb-16"
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Visit Our Head Office</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center text-[#0d1d50]">Visit Our Head Office</h2>
             <div className="rounded-lg shadow-xl overflow-hidden h-96">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.4532422788066!2d80.0280295!3d7.0841248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fc3d627304b7%3A0x25a2a69f50244a38!2s32MJ%2BJFF%2C%20No.104%20Kandy%20Rd%2C%20Yakkala%2011870!5e0!3m2!1sen!2slk!4v1711872000000"
@@ -481,11 +481,11 @@ export default function ContactPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="bg-white rounded-lg shadow-xl p-8 md:p-12"
           >
-            <h2 className="text-2xl font-bold mb-8 text-center">Office Hours</h2>
+            <h2 className="text-2xl font-bold mb-8 text-center text-[#0d1d50]">Office Hours</h2>
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-bold text-lg mb-4">Regular Hours</h3>
-                <ul className="space-y-3 text-gray-600">
+                <h3 className="font-bold text-lg mb-4 text-[#0d1d50]">Regular Hours</h3>
+                <ul className="space-y-3 text-gray-700">
                   <li className="flex justify-between">
                     <span>Monday - Friday</span>
                     <span className="font-semibold">9:00 AM - 6:00 PM</span>
@@ -501,8 +501,8 @@ export default function ContactPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold text-lg mb-4">Quick Response</h3>
-                <p className="text-gray-600">
+                <h3 className="font-bold text-lg mb-4 text-[#0d1d50]">Quick Response</h3>
+                <p className="text-gray-700">
                   We reply to emails and messages within 24 hours on business days. For urgent matters, please call our office directly.
                 </p>
               </div>

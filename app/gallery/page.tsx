@@ -78,8 +78,8 @@ export default function GalleryPage() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16 px-4"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Gallery</h1>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Our Gallery</h1>
+          <p className="text-gray-700 text-lg max-w-2xl mx-auto">
             Glimpses of our journey, our students, and the vibrant learning community at Hayabusa International
           </p>
         </motion.div>
@@ -173,7 +173,7 @@ export default function GalleryPage() {
               animate={{ opacity: 1 }}
               className="text-center py-16"
             >
-              <p className="text-gray-600 text-lg">No images found in this category.</p>
+              <p className="text-gray-700 text-lg">No images found in this category.</p>
             </motion.div>
           )}
         </div>
