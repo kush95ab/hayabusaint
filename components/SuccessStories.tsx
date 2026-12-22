@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
+import type { CSSProperties } from "react";
 
 const testimonials = [
   {
@@ -49,12 +50,9 @@ export default function SuccessStories() {
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+        <div
+          className="text-center mb-16 hb-reveal"
+          style={{ "--hb-y": "30px" } as CSSProperties}
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-100 mb-5">
             <Star size={14} className="text-yellow-300" fill="currentColor" />
@@ -66,18 +64,18 @@ export default function SuccessStories() {
           <p className="text-blue-100/75 text-lg max-w-2xl mx-auto">
             Hear from students who turned focused preparation into real opportunities in Japan.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
           {testimonials.map((testimonial, idx) => (
-            <motion.div
+            <div
               key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              className="hb-reveal h-full"
+              style={{ "--hb-y": "30px", animationDelay: `${idx * 0.08}s` } as CSSProperties}
+            >
+            <motion.div
               whileHover={{ y: -8, scale: 1.01 }}
-              className="group relative overflow-hidden rounded-3xl border border-white/12 bg-white/10 p-7 md:p-8 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+              className="h-full group relative overflow-hidden rounded-3xl border border-white/12 isolate bg-white/10 p-7 md:p-8 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
             >
               <div
                 className="absolute inset-x-0 top-0 h-1.5"
@@ -129,6 +127,7 @@ export default function SuccessStories() {
                 </div>
               </div>
             </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -72,24 +72,19 @@ export default function GalleryPage() {
       <Navbar />
       <main className="min-h-screen bg-gradient-to-b from-[#f0f4ff] to-white pt-24">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 px-4"
+        <div
+          className="hb-enter hb-enter-fade-up text-center mb-16 px-4"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Gallery</h1>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Our Gallery</h1>
+          <p className="text-gray-700 text-lg max-w-2xl mx-auto">
             Glimpses of our journey, our students, and the vibrant learning community at Hayabusa International
           </p>
-        </motion.div>
+        </div>
 
         {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="flex flex-wrap justify-center gap-3 mb-12 px-4"
+        <div
+          className="hb-enter hb-enter-fade-up flex flex-wrap justify-center gap-3 mb-12 px-4"
+          style={{ animationDelay: "0.1s" }}
         >
           {categories.map((category, idx) => (
             <button
@@ -110,7 +105,7 @@ export default function GalleryPage() {
               {category}
             </button>
           ))}
-        </motion.div>
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 mb-16">
           {/* Gallery Grid */}
@@ -122,11 +117,9 @@ export default function GalleryPage() {
               <motion.div
                 key={image.id}
                 layout
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ delay: idx * 0.05 }}
-                className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 h-80"
+                className="hb-enter hb-enter-zoom relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 h-80"
+                style={{ animationDelay: `${idx * 0.05}s` }}
                 onClick={() => setSelectedImage(image.id)}
               >
                 <img
@@ -168,13 +161,11 @@ export default function GalleryPage() {
           </motion.div>
 
           {filteredImages.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center py-16"
+          <div
+              className="hb-enter hb-enter-fade text-center py-16"
             >
-              <p className="text-gray-600 text-lg">No images found in this category.</p>
-            </motion.div>
+              <p className="text-gray-700 text-lg">No images found in this category.</p>
+            </div>
           )}
         </div>
 
@@ -286,12 +277,9 @@ export default function GalleryPage() {
         )}
 
         {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="bg-gradient-to-r text-white py-16 px-4 mx-4 rounded-lg text-center mb-16" style={{ backgroundImage: 'linear-gradient(to right, #0d1d50, #0a1540)' }}
+        <div
+          className="hb-reveal bg-gradient-to-r text-white py-16 px-4 mx-4 rounded-lg text-center mb-16"
+          style={{ backgroundImage: 'linear-gradient(to right, #0d1d50, #0a1540)', "--hb-y": "40px" } as CSSProperties}
         >
           <h2 className="text-3xl font-bold mb-4">Become Part of Our Community</h2>
           <p className="mb-8 max-w-2xl mx-auto text-white opacity-90">
@@ -304,7 +292,7 @@ export default function GalleryPage() {
           >
             Start Your Journey Today
           </a>
-        </motion.div>
+        </div>
       </main>
       <Footer />
     </>

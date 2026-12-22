@@ -62,6 +62,91 @@ button {
   font-weight: 600;
 }
 
+/* Mount-time entrance animations. Plain CSS (not framer-motion's inline opacity:0 start state)
+   so content stays visible when the page is restored with the browser Back button. */
+@keyframes hb-enter-fade {
+  from { opacity: 0; }
+}
+
+@keyframes hb-enter-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes hb-enter-fade-left {
+  from { opacity: 0; transform: translateX(-20px); }
+}
+
+@keyframes hb-enter-fade-right {
+  from { opacity: 0; transform: translateX(32px); }
+}
+
+@keyframes hb-enter-zoom {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes hb-enter-seal {
+  from { opacity: 0; transform: scale(0.6) rotate(-20deg); }
+  to { opacity: 1; transform: rotate(-8deg); }
+}
+
+.hb-enter {
+  animation-duration: 0.8s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;
+}
+
+.hb-enter-fade { animation-name: hb-enter-fade; }
+.hb-enter-fade-up { animation-name: hb-enter-fade-up; }
+.hb-enter-fade-left { animation-name: hb-enter-fade-left; }
+.hb-enter-fade-right { animation-name: hb-enter-fade-right; }
+.hb-enter-zoom { animation-name: hb-enter-zoom; }
+.hb-enter-seal {
+  animation-name: hb-enter-seal;
+  animation-fill-mode: both;
+}
+
+/* Scroll-linked reveals for sections below the fold. Driven by CSS scroll timelines instead of
+   framer-motion whileInView, which stops firing after browser Back. Browsers without
+   animation-timeline support keep the content visible. */
+@keyframes hb-reveal {
+  from {
+    opacity: 0;
+    transform: translate(var(--hb-x, 0px), var(--hb-y, 24px)) scale(var(--hb-s, 1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hb-reveal-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: view()) {
+  .hb-reveal {
+    animation: hb-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+
+  .hb-reveal-line {
+    animation: hb-reveal-line linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-enter,
+  .hb-enter-seal,
+  .hb-reveal,
+  .hb-reveal-line {
+    animation: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;

@@ -65,7 +65,7 @@ export default function Navbar() {
                 : "text-gray-700 hover:text-[#0d1d50]"
             }`}
           >
-            About
+            About us
           </a>
           <a
             href="/#courses"
@@ -168,7 +168,7 @@ export default function Navbar() {
                   : "text-gray-700 hover:text-[#0d1d50]"
               }`}
             >
-              About
+              About us
             </a>
             <a
               href="/#courses"

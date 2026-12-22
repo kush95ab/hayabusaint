@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { sendWeb3FormsEmail } from "@/lib/web3forms";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -32,18 +33,10 @@ export default function ContactPage() {
     setError(null);
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+      await sendWeb3FormsEmail({
+        ...formData,
+        subject: `Contact Form: ${formData.subject}`,
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to send message");
-      }
 
       setSubmitted(true);
       setFormData({
@@ -71,34 +64,27 @@ export default function ContactPage() {
       <main className="min-h-screen bg-gradient-to-b from-[#f0f4ff] to-white pt-24">
         <div className="max-w-6xl mx-auto px-4 py-16">
           {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+          <div
+            className="hb-enter hb-enter-fade-up text-center mb-16"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
-            <p className="text-gray-600 text-lg">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Get in Touch</h1>
+            <p className="text-gray-700 text-lg">
               Have questions? Our team is here to help you on your journey to Japan
             </p>
-          </motion.div>
+          </div>
 
           {/* Main Content Grid */}
           <div className="grid lg:grid-cols-[minmax(0,1.55fr)_minmax(21rem,1fr)] gap-8 mb-16">
             {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="min-w-0"
+            <div
+              className="hb-enter hb-enter-fade-left min-w-0"
+              style={{ animationDelay: "0.2s" }}
             >
               <div className="bg-white rounded-lg shadow-xl p-8 md:p-12">
                 {submitted ? (
                   <div className="text-center py-12">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                    <div
+                      className="hb-enter hb-enter-zoom w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
                     >
                       <svg
                         className="w-8 h-8 text-green-600"
@@ -113,20 +99,18 @@ export default function ContactPage() {
                           d="M5 13l4 4L19 7"
                         />
                       </svg>
-                    </motion.div>
+                    </div>
                     <h2 className="text-2xl font-bold text-gray-900 mb-2">Message Received!</h2>
-                    <p className="text-gray-600">
-                      Thank you for contacting us. We'll get back to you shortly.
+                    <p className="text-gray-700">
+                      Thank you for contacting us. We&apos;ll get back to you shortly.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Error Alert */}
                     {error && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3"
+                      <div
+                        className="hb-enter hb-enter-fade-up p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3"
                       >
                         <svg className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -135,14 +119,13 @@ export default function ContactPage() {
                           <p className="font-semibold text-red-800">Error</p>
                           <p className="text-red-700 text-sm">{error}</p>
                         </div>
-                      </motion.div>
+                      </div>
                     )}
 
                     {/* Name */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 }}
+                    <div
+                      className="hb-enter hb-enter-fade-up"
+                      style={{ animationDelay: "0.3s" }}
                     >
                       <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
                         Your Name *
@@ -154,18 +137,17 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                         placeholder="John Doe"
-                        style={{ '--tw-ring-color': '#0d1d50' } as any}
+                        style={{ '--tw-ring-color': '#0d1d50' } as CSSProperties}
                       />
-                    </motion.div>
+                    </div>
 
                     {/* Email */}
                     <div className="grid md:grid-cols-2 gap-6">
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4 }}
+                      <div
+                        className="hb-enter hb-enter-fade-up"
+                        style={{ animationDelay: "0.4s" }}
                       >
                         <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
                           Email Address *
@@ -177,17 +159,16 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                           placeholder="john@example.com"
-                          style={{ '--tw-ring-color': '#0d1d50' } as any}
+                          style={{ '--tw-ring-color': '#0d1d50' } as CSSProperties}
                         />
-                      </motion.div>
+                      </div>
 
                       {/* Phone */}
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.5 }}
+                      <div
+                        className="hb-enter hb-enter-fade-up"
+                        style={{ animationDelay: "0.5s" }}
                       >
                         <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
                           Phone Number
@@ -198,18 +179,17 @@ export default function ContactPage() {
                           name="phone"
                           value={formData.phone}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
+                          className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                           placeholder="+1 (555) 123-4567"
-                          style={{ '--tw-ring-color': '#0d1d50' } as any}
+                          style={{ '--tw-ring-color': '#0d1d50' } as CSSProperties}
                         />
-                      </motion.div>
+                      </div>
                     </div>
 
                     {/* Subject */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6 }}
+                    <div
+                      className="hb-enter hb-enter-fade-up"
+                      style={{ animationDelay: "0.6s" }}
                     >
                       <label htmlFor="subject" className="block text-sm font-semibold text-gray-700 mb-2">
                         Subject *
@@ -220,8 +200,8 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent"
-                        style={{ '--tw-ring-color': '#0d1d50' } as any}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition focus:ring-2 focus:border-transparent bg-white text-gray-900"
+                        style={{ '--tw-ring-color': '#0d1d50' } as CSSProperties}
                       >
                         <option value="">Select a subject</option>
                         <option value="course-inquiry">Course Inquiry</option>
@@ -231,13 +211,12 @@ export default function ContactPage() {
                         <option value="fees">Fees & Payments</option>
                         <option value="other">Other</option>
                       </select>
-                    </motion.div>
+                    </div>
 
                     {/* Message */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.7 }}
+                    <div
+                      className="hb-enter hb-enter-fade-up"
+                      style={{ animationDelay: "0.7s" }}
                     >
                       <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
                         Message *
@@ -249,23 +228,20 @@ export default function ContactPage() {
                         onChange={handleChange}
                         required
                         rows={6}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none focus:ring-2 focus:border-transparent"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition resize-none focus:ring-2 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-500"
                         placeholder="Tell us how we can help..."
-                        style={{ '--tw-ring-color': '#0d1d50' } as any}
+                        style={{ '--tw-ring-color': '#0d1d50' } as CSSProperties}
                       ></textarea>
-                    </motion.div>
+                    </div>
 
                     {/* Submit Button */}
                     <motion.button
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.8 }}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       type="submit"
                       disabled={loading}
-                      className="w-full px-6 py-3 text-white font-bold rounded-lg transition duration-300 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                      style={{ backgroundColor: "#0d1d50" }}
+                      className="hb-enter hb-enter-fade-up w-full px-6 py-3 text-white font-bold rounded-lg transition duration-300 hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      style={{ backgroundColor: "#0d1d50", animationDelay: "0.8s" }}
                     >
                       {loading ? (
                         <>
@@ -282,14 +258,12 @@ export default function ContactPage() {
                   </form>
                 )}
               </div>
-            </motion.div>
+            </div>
 
             {/* Contact Information */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="space-y-8"
+            <div
+              className="hb-enter hb-enter-fade-right space-y-8"
+              style={{ animationDelay: "0.2s" }}
             >
               {/* Address */}
               <div className="bg-white rounded-lg shadow-lg p-8">
@@ -316,8 +290,8 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-lg mb-2">Location</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Location</h3>
+                    <p className="text-gray-700">
                       <br />
                       No. 104, Kandy Road, Yakkala,
                       <br />
@@ -346,8 +320,8 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-lg mb-2">Phone</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Phone</h3>
+                    <p className="text-gray-700">
                       <a href="tel:+94332320332" className="transition" style={{ color: "#0d1d50" }}>
                         033 2320332
                       </a>
@@ -379,17 +353,8 @@ export default function ContactPage() {
                     </svg>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-lg mb-2">Email</h3>
-                    <p className="text-gray-600">
-                      <a
-                        href="mailto:info@hayabusaint.com"
-                        className="break-all transition"
-                        style={{ color: "#0d1d50" }}
-                      >
-                        info@hayabusaint.com
-                      </a>
-                    </p>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Email</h3>
+                    <p className="text-gray-700">
                       <a
                         href="mailto:hayabusaofficeworks@gmail.com"
                         className="break-all transition"
@@ -404,7 +369,7 @@ export default function ContactPage() {
 
               {/* Social Media */}
               <div className="bg-white rounded-lg shadow-lg p-8">
-                <h3 className="font-bold text-lg mb-4">Follow Us</h3>
+                <h3 className="font-bold text-lg mb-4 text-[#0d1d50]">Follow Us</h3>
                 <div className="flex gap-4">
                   <a
                     href="https://www.facebook.com/hayabusainternational"
@@ -436,17 +401,15 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Google Map Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-16"
+          <div
+            className="hb-enter hb-enter-fade-up mb-16"
+            style={{ animationDelay: "0.3s" }}
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">Visit Our Head Office</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center text-[#0d1d50]">Visit Our Head Office</h2>
             <div className="rounded-lg shadow-xl overflow-hidden h-96">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.4532422788066!2d80.0280295!3d7.0841248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fc3d627304b7%3A0x25a2a69f50244a38!2s32MJ%2BJFF%2C%20No.104%20Kandy%20Rd%2C%20Yakkala%2011870!5e0!3m2!1sen!2slk!4v1711872000000"
@@ -472,20 +435,18 @@ export default function ContactPage() {
                 Open in Google Maps
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Business Hours */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-white rounded-lg shadow-xl p-8 md:p-12"
+          <div
+            className="hb-enter hb-enter-fade-up bg-white rounded-lg shadow-xl p-8 md:p-12"
+            style={{ animationDelay: "0.4s" }}
           >
-            <h2 className="text-2xl font-bold mb-8 text-center">Office Hours</h2>
+            <h2 className="text-2xl font-bold mb-8 text-center text-[#0d1d50]">Office Hours</h2>
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-bold text-lg mb-4">Regular Hours</h3>
-                <ul className="space-y-3 text-gray-600">
+                <h3 className="font-bold text-lg mb-4 text-[#0d1d50]">Regular Hours</h3>
+                <ul className="space-y-3 text-gray-700">
                   <li className="flex justify-between">
                     <span>Monday - Friday</span>
                     <span className="font-semibold">9:00 AM - 6:00 PM</span>
@@ -501,13 +462,13 @@ export default function ContactPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold text-lg mb-4">Quick Response</h3>
-                <p className="text-gray-600">
+                <h3 className="font-bold text-lg mb-4 text-[#0d1d50]">Quick Response</h3>
+                <p className="text-gray-700">
                   We reply to emails and messages within 24 hours on business days. For urgent matters, please call our office directly.
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </main>
       <Footer />

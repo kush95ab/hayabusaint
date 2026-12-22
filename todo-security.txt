@@ -1,0 +1,139 @@
+HAYABUSA - SECURITY TODO
+Generated: 2026-10-13
+Source: security analysis of the Next.js site (app/, components/, API routes, config, dependencies)
+
+Overall: own code is in decent shape. Main risks are outdated dependencies
+(next 16.2.0, nodemailer ^8.0.4) and no abuse protection on the form endpoints.
+
+Legend: [ ] todo   [x] done
+
+======================================================================
+PRIORITY ORDER
+======================================================================
+1. Upgrade next + nodemailer, rebuild, retest        (Critical / High)
+2. Add honeypot + rate limit + validation to APIs    (High / Medium)
+3. Clean .env.example, rotate SMTP password if real  (Medium)
+4. Delete public/backgrounds/About.tsx, poweredByHeader:false (Low)
+5. Add security headers in next.config.ts            (Medium)
+6. Remove hardcoded fallback recipient email         (Low)
+
+======================================================================
+1. CRITICAL - Next.js 16.2.0 is vulnerable
+======================================================================
+pnpm audit --prod: 3 critical, 28 high, 23 moderate, 4 low (mostly in next).
+Latest release: 16.4.0. Patched lines start at 16.2.11 and 16.3.8.
+
+Critical:
+  - Unauthenticated RCE in Image Optimization API (AVIF files)  fixed 16.3.3
+  - Unauthenticated RCE on Windows-hosted servers               fixed 16.3.3
+    (not applicable on Linux cPanel)
+  - RCE in next/og ImageResponse                                fixed 16.3.6
+High (relevant): Server Components DoS (16.2.3 - 16.2.11), SSRF in image
+optimization (16.3.8). Middleware bypasses do not apply (no middleware).
+Exposure: next/image is used, so /_next/image is a live public endpoint.
+
+[ ] pnpm add next@latest
+[ ] Update eslint-config-next to the same version
+[ ] pnpm build
+[ ] Smoke test: /, /gallery, /register, /contact, /team
+[ ] Test both forms end to end (email actually arrives)
+[ ] pnpm audit --prod  (confirm critical/high findings are gone)
+
+======================================================================
+2. HIGH - Nodemailer is outdated
+======================================================================
+Current: ^8.0.4. Latest: 10.1.0.
+Known issues: SMTP command injection via CRLF (fixed 8.0.5), CRLF in List-*
+header comments (8.0.9), TLS validation in OAuth2 fetch (8.0.8, not used here),
+address-parser DoS (9.x / 10.x), recipient-domain validation bypasses.
+Mitigation already in place: user email is only used as replyTo, never as "to".
+
+[ ] pnpm add nodemailer@latest
+[ ] Re-test contact and register email sending
+[ ] Re-run pnpm audit --prod
+
+Other audit items (postcss, sharp, nanoid, browserslist, @babel/core) are
+mostly build-time/transitive and cleared by upgrading next.
+[ ] Re-run pnpm audit after the upgrade and review what remains
+
+======================================================================
+3. HIGH - No abuse protection on /api/contact and /api/register
+======================================================================
+Both are public and send an email through your SMTP account on every call.
+Risks: inbox flooding, SMTP throttling, domain flagged as spam, no per-IP limit,
+unbounded request body.
+
+[ ] Honeypot: hidden input real users leave empty; silently drop if filled
+[ ] Per-IP rate limit, e.g. 5 requests / 10 minutes (in-memory map is fine on a
+    single cPanel Node process)
+[ ] Reject submissions that arrive less than ~2 seconds after page load
+[ ] Add Cloudflare Turnstile or reCAPTCHA if spam continues
+[ ] Set sending limits on the cPanel mail account as a backstop
+
+======================================================================
+4. MEDIUM - Input validation (both API routes)
+======================================================================
+Routes only check that fields are strings.
+
+[ ] Length caps: name/subject ~200 chars, message ~5000 chars
+[ ] Validate email format (it is used as replyTo)
+[ ] Reject \r and \n in name, subject and email (header injection)
+[ ] Limit request body size
+
+Already fine: all user input in the HTML email goes through escapeHtml.
+No dangerouslySetInnerHTML, innerHTML or eval anywhere in app/ or components/.
+
+======================================================================
+5. MEDIUM - Secrets and config
+======================================================================
+Good: .env* is in .gitignore, no env/key files tracked, no history of .env.local
+being committed, no secret patterns in tracked code, SMTP values read
+server-side only.
+
+[ ] .env.example has filled-in values for all six variables (incl. SMTP_PASS).
+    Replace with placeholders (e.g. SMTP_PASS=changeme)
+[ ] If any value in .env.example is a real password, change it at the mail provider
+[ ] Never git add -f env files or change the .env* ignore rule
+[ ] Protect the receiving mailbox with a strong password and 2FA
+
+======================================================================
+6. MEDIUM - Security headers (none configured in next.config.ts)
+======================================================================
+[ ] Add a headers() block in next.config.ts with:
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: DENY  (or CSP frame-ancestors 'none')
+      Referrer-Policy: strict-origin-when-cross-origin
+      Permissions-Policy: camera=(), microphone=(), geolocation=()
+      Strict-Transport-Security (only once HTTPS is confirmed)
+[ ] Optional: Content-Security-Policy, test in report-only mode first
+[ ] Verify with: curl -I https://<your-domain>
+
+======================================================================
+7. LOW / INFORMATIONAL
+======================================================================
+[ ] Delete public/backgrounds/About.tsx (tracked, publicly served at
+    /backgrounds/About.tsx; leaks old UI code only)
+[ ] Remove the hardcoded fallback recipient "kushansrimal31@gmail.com" in both
+    API routes; fail with a clear error if RECIPIENT_EMAIL is unset
+[ ] Set poweredByHeader: false in next.config.ts
+[ ] Remove allowedDevOrigins ngrok entries from next.config.ts if ngrok is no
+    longer used (dev-only setting)
+[ ] Replace "as any" casts in the form pages ('--tw-ring-color' styles)
+
+======================================================================
+CHECKED AND FINE (no action)
+======================================================================
+- No secrets in client code or git history
+- No XSS sinks; email HTML is escaped
+- No database, so no SQL injection
+- No login, sessions or cookies, so no auth or CSRF surface
+- External links (target="_blank") all use rel="noopener noreferrer"
+- API errors are generic; details are logged server-side only
+- Production service runs "pnpm start" (NODE_ENV=production)
+
+======================================================================
+AFTER ALL FIXES
+======================================================================
+[ ] pnpm build && pnpm audit --prod
+[ ] systemctl --user restart hayabusa.service  (or restart the cPanel Node app)
+[ ] Re-test all pages and both forms in production

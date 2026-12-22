@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 
 const galleryImages = [
   {
@@ -49,27 +49,21 @@ export default function Gallery() {
   return (
     <section id="gallery" className="py-20 bg-white px-4">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+        <div
+          className="hb-reveal text-center mb-16"
+          style={{ "--hb-y": "30px" } as CSSProperties}
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Photo Gallery</h2>
           <p className="text-gray-600 text-lg">Glimpses of Our Journey</p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {galleryImages.map((image, idx) => (
-            <motion.a
+            <a
               key={image.id}
               href="/gallery"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="relative overflow-hidden rounded-lg shadow hover:shadow-lg transition-all duration-300 group h-56"
+              className="hb-reveal relative overflow-hidden rounded-lg shadow hover:shadow-lg transition-all duration-300 group h-56"
+              style={{ "--hb-s": "0.9", animationDelay: `${idx * 0.08}s` } as CSSProperties}
             >
               <img
                 src={image.src}
@@ -81,22 +75,18 @@ export default function Gallery() {
                   View Gallery
                 </span>
               </div>
-            </motion.a>
+            </a>
           ))}
         </div>
 
         <div className="text-center">
-          <motion.a
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
+          <a
+            className="hb-reveal inline-block px-10 py-3 text-white font-bold rounded text-base hover:opacity-90 transition"
+            style={{ backgroundColor: "#0d1d50", "--hb-y": "20px" } as CSSProperties}
             href="/gallery"
-            className="inline-block px-10 py-3 text-white font-bold rounded text-base hover:opacity-90 transition"
-            style={{ backgroundColor: "#0d1d50" }}
           >
             View Full Gallery
-          </motion.a>
+          </a>
         </div>
       </div>
     </section>

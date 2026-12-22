@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { BookOpen, Lightbulb, Users, ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
 
 const courses = [
   {
@@ -27,16 +28,6 @@ const courses = [
     tag: "Career Focused",
   },
 ];
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.05 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
 
 const hoverColors = [
   { bg: "rgba(230,57,70,0.06)", border: "rgba(230,57,70,0.3)" },
@@ -76,88 +67,68 @@ export default function Courses() {
       <div className="max-w-7xl mx-auto relative z-10">
 
         {/* ── Header ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-20"
+        <div
+          className="hb-reveal text-center mb-20"
+          style={{ "--hb-y": "20px" } as CSSProperties}
         >
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0 }}
-            className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full border border-red-500/30 bg-red-500/10"
+          <div
+            className="hb-reveal inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full border border-red-500/30 bg-red-500/10"
+            style={{ "--hb-y": "0px", "--hb-s": "0.8" } as CSSProperties}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
             <span className="text-xs font-bold uppercase tracking-widest text-red-400">
               Master Japanese
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-          </motion.div>
+          </div>
 
           {/* Title */}
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight"
+          <h2
+            className="hb-reveal text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight"
+            style={{ "--hb-y": "20px" } as CSSProperties}
           >
             Our{" "}
             <span className="relative inline-block">
               Courses
-              <motion.span
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0, ease: "easeOut" }}
-                className="absolute bottom-1 left-0 w-full h-1.5 rounded-full origin-left"
+              <div
+                className="hb-reveal-line absolute bottom-1 left-0 w-full h-1.5 rounded-full origin-left"
                 style={{ background: "#e63946" }}
               />
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0 }}
-            className="text-blue-200/70 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
+          <p
+            className="hb-reveal text-blue-200/70 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
+            style={{ "--hb-y": "15px" } as CSSProperties}
           >
             Comprehensive Japanese language programs designed to accelerate your journey to Japan.
-          </motion.p>
+          </p>
 
           {/* Decorative line */}
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: "120px" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0 }}
-            className="mx-auto mt-8 h-0.5 rounded-full"
+          <div
+            className="hb-reveal-line mx-auto mt-8 h-0.5 rounded-full"
             style={{ background: "linear-gradient(90deg, transparent, #e63946, transparent)" }}
           />
-        </motion.div>
+        </div>
 
         {/* ── Cards Grid ── */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        <div
+          className="hb-reveal grid grid-cols-1 md:grid-cols-3 gap-8"
+          style={{ "--hb-y": "0px" } as CSSProperties}
         >
           {courses.map((course, idx) => {
             const Icon = course.icon;
             return (
-              <motion.div
+              <div
                 key={idx}
-                variants={itemVariants}
+                className="hb-reveal"
+                style={{ "--hb-y": "40px", animationDelay: `${idx * 0.05}s` } as CSSProperties}
+              >
+              <motion.div
                 whileHover={{ y: -10, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 250 }}
-                className="group relative rounded-3xl overflow-hidden cursor-default shadow-xl transition-all duration-500"
+                className="group relative rounded-3xl overflow-hidden cursor-default shadow-xl transition-all duration-500 isolate"
                 style={{
                   background: "#ffffff",
                   border: "1.5px solid #f0f0f0",
@@ -175,12 +146,8 @@ export default function Courses() {
                 />
 
                 {/* Top accent bar */}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0 }}
-                  className="absolute top-0 left-0 h-1.5 w-full origin-left"
+                <div
+                  className="hb-reveal-line absolute top-0 left-0 h-1.5 w-full origin-left"
                   style={{
                     background:
                       idx === 1
@@ -229,12 +196,9 @@ export default function Courses() {
                 {/* Content */}
                 <div className="p-8 pt-16 relative z-10">
                   {/* Icon */}
-                  <motion.div
-                    initial={{ scale: 0.7, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0, type: "spring" }}
-                    className="mb-6"
+                  <div
+                    className="hb-reveal mb-6"
+                    style={{ "--hb-y": "0px", "--hb-s": "0.7" } as CSSProperties}
                   >
                     <div
                       className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300"
@@ -248,7 +212,7 @@ export default function Courses() {
                     >
                       <Icon size={28} style={{ color: course.accent }} strokeWidth={2} />
                     </div>
-                  </motion.div>
+                  </div>
 
                   <h3
                     className="text-xl font-black mb-3 group-hover:translate-x-1 transition-transform duration-300"
@@ -286,17 +250,15 @@ export default function Courses() {
                   }}
                 />
               </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* ── CTA ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5, delay: 0 }}
-          className="text-center mt-20"
+        <div
+          className="hb-reveal text-center mt-20"
+          style={{ "--hb-y": "30px" } as CSSProperties}
         >
           <p className="text-blue-200/50 text-sm mb-6 uppercase tracking-widest font-semibold">
             Start your Japanese journey today
@@ -324,7 +286,7 @@ export default function Courses() {
               className="relative z-10 group-hover:translate-x-1 transition-transform duration-200"
             />
           </motion.a>
-        </motion.div>
+        </div>
 
       </div>
     </section>

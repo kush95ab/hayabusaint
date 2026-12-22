@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 
 const features = [
   {
@@ -30,16 +31,6 @@ const stats = [
   { number: "95%", label: "Success Rate", color: "#e63946" },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
-};
-
 export default function About() {
   return (
     <section id="about" className="relative py-28 bg-white px-4 overflow-hidden">
@@ -56,12 +47,9 @@ export default function About() {
       <div className="max-w-7xl mx-auto relative z-10">
 
         {/* ── Section Label ── */}
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="flex justify-center mb-4"
+        <div
+          className="hb-reveal flex justify-center mb-4"
+          style={{ "--hb-y": "-16px" } as CSSProperties}
         >
           <span
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border"
@@ -70,40 +58,30 @@ export default function About() {
             <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
             Who We Are
           </span>
-        </motion.div>
+        </div>
 
         {/* ── Main Headline ── */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-6xl font-black text-center mb-16 leading-tight"
-          style={{ color: "#0d1d50" }}
+        <h2
+          className="hb-reveal text-4xl md:text-6xl font-black text-center mb-16 leading-tight"
+          style={{ color: "#0d1d50", "--hb-y": "20px", animationDelay: "0.1s" } as CSSProperties}
         >
           About{" "}
           <span className="relative inline-block">
             Us
-            <motion.span
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
-              className="absolute bottom-1 left-0 w-full h-1 rounded-full origin-left"
-              style={{ background: "#e63946" }}
+            <span
+              className="hb-reveal-line absolute bottom-1 left-0 w-full h-1 rounded-full origin-left"
+              style={{ background: "#e63946", animationDelay: "0.5s" }}
             />
           </span>
-        </motion.h2>
+        </h2>
 
         {/* ── Top Grid ── */}
         <div className="grid lg:grid-cols-2 gap-10 mb-24">
 
           {/* Left – Brand Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <div
+            className="hb-reveal"
+            style={{ "--hb-x": "-50px", "--hb-y": "0px" } as CSSProperties}
           >
             <div
               className="relative h-full rounded-3xl p-8 overflow-hidden shadow-xl border"
@@ -124,12 +102,9 @@ export default function About() {
 
               <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 h-full">
                 {/* Logo */}
-                <motion.div
-                  initial={{ scale: 0.7, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200 }}
-                  className="flex-shrink-0"
+                <div
+                  className="hb-reveal flex-shrink-0"
+                  style={{ "--hb-s": "0.7", "--hb-y": "0px", animationDelay: "0.2s" } as CSSProperties}
                 >
                   <div className="w-24 h-24 rounded-2xl shadow-2xl overflow-hidden ring-4 ring-white/20 flex items-center justify-center bg-white">
                     <img
@@ -138,7 +113,7 @@ export default function About() {
                       className="w-16 h-16 object-contain"
                     />
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Text */}
                 <div className="text-center sm:text-left">
@@ -158,22 +133,19 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right – Stats */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid sm:grid-cols-2 gap-6 content-center"
-          >
+          <div className="grid sm:grid-cols-2 gap-6 content-center">
             {stats.map((stat, index) => (
-              <motion.div
+              <div
                 key={index}
-                variants={itemVariants}
+                className="hb-reveal h-full"
+                style={{ "--hb-y": "30px", animationDelay: `${index * 0.12}s` } as CSSProperties}
+              >
+              <motion.div
                 whileHover={{ y: -6 }}
-                className="relative rounded-3xl p-8 shadow-lg border border-gray-100 overflow-hidden bg-white group cursor-default"
+                className="h-full relative rounded-3xl p-8 shadow-lg border border-gray-100 overflow-hidden bg-white group cursor-default isolate"
               >
                 {/* Corner accent */}
                 <div
@@ -181,13 +153,9 @@ export default function About() {
                   style={{ background: `radial-gradient(circle, ${stat.color}, transparent)` }}
                 />
                 {/* Animated bottom bar */}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.3 + index * 0.15 }}
-                  className="absolute bottom-0 left-0 h-1 w-full origin-left rounded-b-3xl"
-                  style={{ background: stat.color }}
+                <div
+                  className="hb-reveal-line absolute bottom-0 left-0 h-1 w-full origin-left rounded-b-3xl"
+                  style={{ background: stat.color, animationDelay: `${0.3 + index * 0.15}s` }}
                 />
                 <div className="relative z-10">
                   <div
@@ -201,12 +169,13 @@ export default function About() {
                   </p>
                 </div>
               </motion.div>
+              </div>
             ))}
 
             {/* Extra tagline card */}
-            <motion.div
-              variants={itemVariants}
-              className="sm:col-span-2 rounded-3xl p-6 border border-dashed border-gray-200 bg-gray-50 flex items-center gap-4"
+            <div
+              className="hb-reveal sm:col-span-2 rounded-3xl p-6 border border-dashed border-gray-200 bg-gray-50 flex items-center gap-4"
+              style={{ "--hb-y": "30px", animationDelay: `${stats.length * 0.12}s` } as CSSProperties}
             >
               <div
                 className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white font-black text-lg"
@@ -217,18 +186,15 @@ export default function About() {
               <p className="text-gray-600 text-sm leading-relaxed">
                 Trusted by hundreds of students across Sri Lanka for Japanese language education and career placement since 2010.
               </p>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* ── Features Grid ── */}
         <div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="flex justify-center mb-12"
+          <div
+            className="hb-reveal flex justify-center mb-12"
+            style={{ "--hb-y": "20px" } as CSSProperties}
           >
             <span
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border"
@@ -237,22 +203,19 @@ export default function About() {
               <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
               Our Strengths
             </span>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature, index) => (
-              <motion.div
+              <div
                 key={index}
-                variants={itemVariants}
+                className="hb-reveal h-full"
+                style={{ "--hb-y": "30px", animationDelay: `${index * 0.12}s` } as CSSProperties}
+              >
+              <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                className="group relative bg-white rounded-3xl p-7 shadow-md border border-gray-100 hover:shadow-xl hover:border-transparent transition-all duration-300 overflow-hidden text-center"
+                className="h-full group relative bg-white rounded-3xl p-7 shadow-md border border-gray-100 hover:shadow-xl hover:border-transparent transition-all duration-300 overflow-hidden text-center isolate"
               >
                 {/* Hover bg fill */}
                 <div
@@ -260,13 +223,9 @@ export default function About() {
                   style={{ background: "#0d1d50" }}
                 />
                 {/* Top accent line */}
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                  className="absolute top-0 left-0 h-0.5 w-full origin-left rounded-t-3xl"
-                  style={{ background: index % 2 === 0 ? "#0d1d50" : "#e63946" }}
+                <div
+                  className="hb-reveal-line absolute top-0 left-0 h-0.5 w-full origin-left rounded-t-3xl"
+                  style={{ background: index % 2 === 0 ? "#0d1d50" : "#e63946", animationDelay: `${0.1 + index * 0.1}s` }}
                 />
 
                 <div className="relative z-10">
@@ -292,17 +251,15 @@ export default function About() {
                   <p className="text-gray-500 text-sm leading-relaxed">{feature.description}</p>
                 </div>
               </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* ── See Our Team CTA ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="flex justify-center mt-20"
+        <div
+          className="hb-reveal flex justify-center mt-20"
+          style={{ "--hb-y": "30px", animationDelay: "0.3s" } as CSSProperties}
         >
           <a
             href="/team"
@@ -315,7 +272,7 @@ export default function About() {
               <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

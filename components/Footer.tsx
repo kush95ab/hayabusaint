@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import type { CSSProperties } from "react";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -11,13 +12,9 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
       {/* CTA Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="text-white py-16 px-4"
-        style={{ backgroundImage: 'linear-gradient(to right, #0d1d50, #0a1540)' }}
+      <div
+        className="hb-reveal text-white py-16 px-4"
+        style={{ "--hb-y": "20px", backgroundImage: 'linear-gradient(to right, #0d1d50, #0a1540)' } as CSSProperties}
       >
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-4xl font-bold mb-4">Start Your Journey to Japan Today</h2>
@@ -37,8 +34,7 @@ export default function Footer() {
               </motion.a>
             )}
             <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.05 }}
+              href="/#contact"
               whileTap={{ scale: 0.95 }}
               className="px-8 py-3 bg-white text-[#0d1d50] font-bold rounded-lg transition"
             >
@@ -46,7 +42,7 @@ export default function Footer() {
             </motion.a>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Main Footer */}
       <div className="py-16 px-4">
@@ -54,11 +50,9 @@ export default function Footer() {
           {/* Footer Grid - 4 Columns */}
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             {/* Branding Section */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
+              className="hb-reveal"
+              style={{ "--hb-x": "-30px" } as CSSProperties}
             >
               <h3 className="font-bold text-xl mb-2">Hayabusa International Institute</h3>
               <p className="text-sm mb-4 font-semibold" style={{ color: "#e63946" }}>HAYABUSA INTERNATIONAL INSTITIUTE</p>
@@ -98,35 +92,31 @@ export default function Footer() {
                   />
                 </motion.a>
               </div>
-              </motion.div>
+              </div>
 
             {/* Quick Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+            <div
+              className="hb-reveal"
+              style={{ "--hb-y": "20px", animationDelay: "0.1s" } as CSSProperties}
             >
               <h3 className="font-bold text-lg mb-6">Quick Links</h3>
               <ul className="space-y-3">
                 {["Home", "About", "Gallery", "Contact", "Apply Now!"].map((link, idx) => (
-                  <motion.li
+                  <li
                     key={link}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 + idx * 0.05 }}
+                    className="hb-reveal"
+                    style={{ "--hb-x": "-10px", animationDelay: `${0.1 + idx * 0.05}s` } as CSSProperties}
                   >
                     <motion.a
                       href={
                         link === "Home"
                           ? "/"
                           : link === "About"
-                          ? "#about"
+                          ? "/#about"
                           : link === "Gallery"
-                          ? "#gallery"
+                          ? "/#gallery"
                           : link === "Contact"
-                          ? "#contact"
+                          ? "/#contact"
                           : "/register"
                       }
                       className="text-gray-400 font-medium transition relative inline-block"
@@ -134,17 +124,15 @@ export default function Footer() {
                     >
                       {link}
                     </motion.a>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
 
             {/* Contact Information */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+            <div
+              className="hb-reveal"
+              style={{ "--hb-y": "20px", animationDelay: "0.2s" } as CSSProperties}
             >
               <h3 className="font-bold text-lg mb-6">Contact Information</h3>
               <div className="space-y-5">
@@ -224,11 +212,6 @@ export default function Footer() {
                     <p className="font-semibold text-white mb-1">Email</p>
                     <div className="space-y-1 text-sm text-gray-400 break-all">
                       <p>
-                        <a href="mailto:info@hayabusaint.com" className="transition hover:text-white">
-                          info@hayabusaint.com
-                        </a>
-                      </p>
-                      <p>
                         <a href="mailto:hayabusaofficeworks@gmail.com" className="transition hover:text-white">
                           hayabusaofficeworks@gmail.com
                         </a>
@@ -237,14 +220,12 @@ export default function Footer() {
                   </div>
                 </motion.div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Register Now Card */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+            <div
+              className="hb-reveal"
+              style={{ "--hb-x": "30px", animationDelay: "0.3s" } as CSSProperties}
             >
               <h3 className="font-bold text-lg mb-4">Register Now</h3>
               <p className="text-gray-400 mb-6 text-sm">
@@ -259,28 +240,19 @@ export default function Footer() {
               >
                 Get Started
               </motion.a>
-            </motion.div>
+            </div>
           </div>
 
           {/* Divider */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="border-t border-gray-700 origin-left"
-          ></motion.div>
+          <div className="hb-reveal-line border-t border-gray-700 origin-left"></div>
 
           {/* Copyright Section */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="py-8 text-center text-gray-400 text-sm"
+          <div
+            className="hb-reveal py-8 text-center text-gray-400 text-sm"
+            style={{ "--hb-y": "0px", animationDelay: "0.4s" } as CSSProperties}
           >
             <p>© 2026 HAYABUSA INTERNATIONAL INSTITIUTE. All rights reserved.</p>
-          </motion.div>
+          </div>
         </div>
       </div>
     </footer>
