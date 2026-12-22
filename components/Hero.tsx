@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { Briefcase, Contact, FileText, Headset, MapPin, UserRound } from "lucide-react";
 
@@ -69,12 +68,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-6">
         {/* ---------- Left column ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="flex flex-col"
-        >
+        <div className="hb-enter hb-enter-fade-up flex flex-col">
           <div className="flex flex-wrap gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#ff8a75]/40 bg-[#ff6b57]/10 px-4 py-1.5 text-xs font-medium text-[#ffd2c9]">
               <span className="h-2 w-2 rounded-full bg-[#ff6b57]" />
@@ -142,14 +136,12 @@ export default function Hero() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* ---------- Right column ---------- */}
-        <motion.div
-          initial={{ opacity: 0, x: 32 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-          className="relative hidden aspect-video w-full max-h-[calc(100vh-8rem)] lg:-mr-8 lg:block"
+        <div
+          className="hb-enter hb-enter-fade-right relative hidden aspect-video w-full max-h-[calc(100vh-8rem)] lg:-mr-8 lg:block"
+          style={{ animationDelay: "0.15s" }}
         >
           <Image
             src="/backgrounds/hero-bg.png"
@@ -204,16 +196,14 @@ export default function Hero() {
               <p className="text-[11px] font-semibold leading-snug">Native Faculty &amp; SSW Visa Programs</p>
               <div className="mt-3 h-4 bg-[repeating-linear-gradient(90deg,#2a1a10_0_1px,transparent_1px_4px)] opacity-60" />
             </div>
-            <motion.div
-              initial={{ scale: 0.6, opacity: 0, rotate: -20 }}
-              animate={{ scale: 1, opacity: 1, rotate: -8 }}
-              transition={{ delay: 0.7, type: "spring", stiffness: 140, damping: 12 }}
-              className="absolute -bottom-7 -left-6 h-[72px] w-[72px]"
+            <div
+              className="hb-enter hb-enter-seal absolute -bottom-7 -left-6 h-[72px] w-[72px]"
+              style={{ animationDelay: "0.7s" }}
             >
               <WaxSeal />
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

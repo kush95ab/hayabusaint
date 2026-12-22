@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 
 const steps = [
   { num: 1, title: "Introductory Seminar", desc: "Attend our free seminar to learn about opportunities in Japan" },
@@ -32,12 +31,9 @@ export default function CTA() {
 
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+        <div
+          className="hb-reveal text-center mb-16"
+          style={{ "--hb-y": "30px" } as CSSProperties}
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 border border-[#dbe3ff] bg-white text-[#0d1d50] text-xs font-bold tracking-[0.18em] uppercase">
             7 Steps To Success
@@ -46,18 +42,15 @@ export default function CTA() {
           <p className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
             Follow our proven step-by-step process to achieve your dream of working in Japan
           </p>
-        </motion.div>
+        </div>
 
         {/* Centered Step Cards */}
         <div className="mx-auto max-w-[1320px] flex flex-wrap justify-center items-stretch gap-4 lg:gap-5 mb-14">
           {steps.map((step, idx) => (
             <Fragment key={step.num}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className="group relative w-full sm:w-[300px] lg:w-[210px] text-center rounded-2xl isolate border border-[#dbe3ff] bg-white/90 backdrop-blur-sm p-5 shadow-[0_8px_24px_rgba(13,29,80,0.08)] hover:bg-[#0d1d50] hover:border-[#0d1d50] hover:shadow-[0_18px_44px_rgba(13,29,80,0.28)] transition-all duration-300"
+              <div
+                style={{ "--hb-y": "20px", animationDelay: `${idx * 0.05}s` } as CSSProperties}
+                className="hb-reveal group relative w-full sm:w-[300px] lg:w-[210px] text-center rounded-2xl isolate border border-[#dbe3ff] bg-white/90 backdrop-blur-sm p-5 shadow-[0_8px_24px_rgba(13,29,80,0.08)] hover:bg-[#0d1d50] hover:border-[#0d1d50] hover:shadow-[0_18px_44px_rgba(13,29,80,0.28)] transition-all duration-300"
               >
                 {/* Step Number */}
                 <div className="mb-4 flex items-center justify-center">
@@ -73,15 +66,12 @@ export default function CTA() {
 
                 {/* Step Description */}
                 <p className="text-gray-600 text-sm leading-relaxed transition-colors duration-300 group-hover:text-blue-100">{step.desc}</p>
-              </motion.div>
+              </div>
 
               {idx < steps.length - 1 && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 + 0.15 }}
-                  className="flex items-center justify-center"
+                <div
+                  style={{ "--hb-y": "0px", animationDelay: `${idx * 0.05 + 0.15}s` } as CSSProperties}
+                  className="hb-reveal flex items-center justify-center"
                 >
                   <div className="w-8 h-8 rounded-full border border-[#dbe3ff] bg-white shadow-md flex items-center justify-center sm:hidden">
                     <ArrowDown size={16} className="text-[#0d1d50]" />
@@ -89,19 +79,16 @@ export default function CTA() {
                   <div className="hidden lg:flex w-8 h-8 rounded-full border border-[#dbe3ff] bg-white shadow-md items-center justify-center">
                     <ArrowRight size={16} className="text-[#0d1d50]" />
                   </div>
-                </motion.div>
+                </div>
               )}
             </Fragment>
           ))}
         </div>
 
         {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="text-center"
+        <div
+          className="hb-reveal text-center"
+          style={{ "--hb-y": "30px" } as CSSProperties}
         >
           <a
             href="/register"
@@ -113,7 +100,7 @@ export default function CTA() {
           <p className="text-gray-700 text-lg font-semibold">
             Join 500+ students who achieved their dream
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

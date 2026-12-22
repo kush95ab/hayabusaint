@@ -58,9 +58,9 @@ export default function Navbar() {
             Home
           </a>
           <a
-            href="/#about-us"
+            href="/#about"
             className={`px-4 py-2 rounded-lg transition font-medium ${
-              isActive("about-us")
+              isActive("about")
                 ? "bg-[#0d1d50] text-white"
                 : "text-gray-700 hover:text-[#0d1d50]"
             }`}
@@ -160,10 +160,10 @@ export default function Navbar() {
               Home
             </a>
             <a
-              href="/#about-us"
+              href="/#about"
               onClick={() => setIsOpen(false)}
               className={`block px-4 py-2 rounded-lg transition font-medium ${
-                isActive("about-us")
+                isActive("about")
                   ? "bg-[#0d1d50] text-white"
                   : "text-gray-700 hover:text-[#0d1d50]"
               }`}

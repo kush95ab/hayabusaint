@@ -118,26 +118,21 @@ export default function TeamPage() {
       <Navbar />
       <main className="min-h-screen bg-gradient-to-b from-[#f0f4ff] to-white pt-24">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 px-4"
+        <div
+          className="hb-enter hb-enter-fade-up text-center mb-16 px-4"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#0d1d50]">Our Team</h1>
           <p className="text-gray-700 text-lg max-w-2xl mx-auto">
             Meet the professionals guiding your Japanese learning, career growth, and transition journey with structured expertise.
           </p>
-        </motion.div>
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 mb-24 space-y-12">
           {roleSections.map((section, sectionIndex) => (
-            <motion.section
+            <div
               key={section.title}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 + sectionIndex * 0.1 }}
-              className="space-y-6"
+              className="hb-enter hb-enter-fade space-y-6"
+              style={{ animationDelay: `${0.2 + sectionIndex * 0.1}s` }}
             >
               <div className="space-y-3">
                 <h2 className="text-2xl md:text-3xl font-bold" style={{ color: "#0d1d50" }}>
@@ -150,13 +145,11 @@ export default function TeamPage() {
                 {section.members.map((member, idx) => (
                   <motion.article
                     key={member.name}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: idx * 0.1 }}
                     whileHover={{ y: -8, scale: 1.01 }}
-                    className={`group relative bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col border border-gray-100 ${
+                    className={`hb-enter hb-enter-fade-up group relative bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col border border-gray-100 ${
                       section.title === "Principal" || section.title === "General Manager" ? "lg:col-start-2" : ""
                     }`}
+                    style={{ animationDelay: `${idx * 0.1}s` }}
                   >
                       <div className="relative h-96 overflow-hidden bg-gradient-to-br from-slate-900 to-[#0d1d50]">
                         <img
@@ -205,7 +198,7 @@ export default function TeamPage() {
                   </motion.article>
                 ))}
               </div>
-            </motion.section>
+            </div>
           ))}
         </div>
       

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 const faqs = [
   {
@@ -42,25 +42,19 @@ export default function FAQ() {
   return (
     <section className="py-20 bg-slate-900 px-4">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+        <div
+          className="hb-reveal text-center mb-16"
+          style={{ "--hb-y": "30px" } as CSSProperties}
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Frequently Asked Questions</h2>
-        </motion.div>
+        </div>
 
         <div className="space-y-3">
           {faqs.map((faq, idx) => (
-            <motion.div
+            <div
               key={idx}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: idx * 0.05 }}
-              className="border border-slate-700 rounded-lg overflow-hidden"
+              className="hb-reveal border border-slate-700 rounded-lg overflow-hidden"
+              style={{ "--hb-y": "15px", animationDelay: `${idx * 0.05}s` } as CSSProperties}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
@@ -82,7 +76,7 @@ export default function FAQ() {
                   {faq.answer}
                 </motion.div>
               )}
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

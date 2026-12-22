@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type Tone = "paper" | "white" | "navy";
 
@@ -51,12 +50,7 @@ export default function Section({
         </div>
 
         <div className="lg:col-span-9">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-          >
+          <div className="hb-reveal" style={{ "--hb-y": "12px" } as CSSProperties}>
             {kicker && <p className={`eyebrow mb-4 ${t.muted}`}>{kicker}</p>}
             <h2 className="max-w-3xl font-serif text-4xl font-normal leading-[1.08] tracking-tight md:text-5xl lg:text-[3.5rem]">
               {title}
@@ -64,7 +58,7 @@ export default function Section({
             {intro && (
               <p className={`mt-5 max-w-2xl text-base leading-relaxed md:text-lg ${t.muted}`}>{intro}</p>
             )}
-          </motion.div>
+          </div>
 
           <div className="mt-12 md:mt-16">{children}</div>
         </div>
