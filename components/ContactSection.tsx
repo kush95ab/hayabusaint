@@ -113,14 +113,6 @@ export default function ContactSection() {
               <div className="space-y-1 break-all text-base text-ink">
                 <p>
                   <a
-                    href="mailto:info@hayabusaint.com"
-                    className="transition-colors hover:text-navy hover:underline"
-                  >
-                    info@hayabusaint.com
-                  </a>
-                </p>
-                <p>
-                  <a
                     href="mailto:hayabusaofficeworks@gmail.com"
                     className="transition-colors hover:text-navy hover:underline"
                   >

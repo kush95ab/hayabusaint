@@ -212,11 +212,6 @@ export default function Footer() {
                     <p className="font-semibold text-white mb-1">Email</p>
                     <div className="space-y-1 text-sm text-gray-400 break-all">
                       <p>
-                        <a href="mailto:info@hayabusaint.com" className="transition hover:text-white">
-                          info@hayabusaint.com
-                        </a>
-                      </p>
-                      <p>
                         <a href="mailto:hayabusaofficeworks@gmail.com" className="transition hover:text-white">
                           hayabusaofficeworks@gmail.com
                         </a>

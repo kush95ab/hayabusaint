@@ -356,15 +356,6 @@ export default function ContactPage() {
                     <h3 className="font-bold text-lg mb-2 text-[#0d1d50]">Email</h3>
                     <p className="text-gray-700">
                       <a
-                        href="mailto:info@hayabusaint.com"
-                        className="break-all transition"
-                        style={{ color: "#0d1d50" }}
-                      >
-                        info@hayabusaint.com
-                      </a>
-                    </p>
-                    <p className="text-gray-700">
-                      <a
                         href="mailto:hayabusaofficeworks@gmail.com"
                         className="break-all transition"
                         style={{ color: "#0d1d50" }}
